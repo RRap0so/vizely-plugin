@@ -1,126 +1,119 @@
-=== WebPresser ===
-Contributors: webpresserteam
+=== Vizely — WebP Image Optimization ===
+Contributors: vizely
 Tags: webp, image optimization, performance, compression, seo
-Requires at least: 5.0
+Requires at least: 5.8
 Tested up to: 6.4
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Automatic WebP image conversion and optimization plugin for better website performance and SEO.
+Automatically convert and serve WebP images on your WordPress site. Faster pages, better Core Web Vitals, higher SEO rankings.
 
 == Description ==
 
-WebPresser automatically converts your JPEG and PNG images to WebP format, significantly reducing file sizes while maintaining image quality. This leads to faster page load times, better user experience, and improved SEO rankings.
+Vizely converts your JPEG and PNG images to WebP format automatically on upload, then serves the right format to each browser. Modern browsers get the smaller WebP file — older ones get the original. No manual work, no configuration required.
 
 = Key Features =
 
-* **Automatic Conversion**: Converts images to WebP format on upload
-* **Smart Serving**: Automatically serves WebP images to supported browsers
-* **Quality Control**: Adjustable compression settings
-* **Bulk Processing**: Convert existing images in batches (Premium)
-* **Performance Monitoring**: Track space savings and conversion statistics
-* **Site Health Integration**: Monitor plugin status from WordPress dashboard
+* **Auto-convert on upload** — WebP files are generated in the background via Action Scheduler
+* **Smart browser serving** — WebP for Chrome, Firefox, Edge, and Safari 14+; originals for everything else
+* **Quality control** — Adjustable compression (default 80%)
+* **Bulk conversion** — Convert your existing media library (Premium)
+* **Zero downtime** — Original images are always preserved; deactivating the plugin restores normal behavior instantly
+* **Site Health integration** — Monitor plugin status from the WordPress dashboard
 
-= Freemium Model =
+= Free vs Premium =
 
-**Free Version:**
-* Automatic WebP conversion for new uploads
+**Free — no account required for basic use:**
+
+* 10 conversions per month
+* Automatic WebP conversion on upload
+* Smart browser-based serving
 * Standard quality (80%) compression
-* Basic statistics and monitoring
-* Site Health integration
 
-**Premium Version:**
-* High quality (90%) and lossless (100%) compression options
-* Bulk conversion for existing images
+**Premium ($9/month):**
+
+* Unlimited conversions
+* Bulk convert existing images
+* High quality (90%) and lossless options
 * Priority support
-* Advanced analytics
 
 = How It Works =
 
-1. **Upload**: When you upload an image, WebPresser automatically converts it to WebP
-2. **Serve**: Compatible browsers receive the WebP version, others get the original
-3. **Save**: Enjoy reduced bandwidth usage and faster loading times
+1. Upload an image to your WordPress media library
+2. Vizely sends it to the conversion API and saves the `.webp` file alongside the original
+3. When a visitor loads a page, Vizely detects their browser and serves the appropriate format
 
 = Requirements =
 
-* WordPress 5.0 or higher
-* PHP 7.4 or higher
-* Active internet connection for API-based conversion
-* Modern web server (Apache/Nginx)
+* WordPress 5.8+
+* PHP 7.4+
+* A free account at [vizely.net](https://vizely.net)
 
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/webpresser` directory, or install the plugin through the WordPress plugins screen directly.
-2. Activate the plugin through the 'Plugins' screen in WordPress
-3. The plugin will automatically register and configure itself on activation
-4. Go to WebPresser settings to customize compression quality and other options
+= From the WordPress Plugin Directory =
+
+1. Go to **Plugins → Add New** in your WordPress admin
+2. Search for **Vizely**
+3. Click **Install Now**, then **Activate**
+
+= Manual Installation =
+
+1. Download the zip from [github.com/RRap0so/vizely-plugin](https://github.com/RRap0so/vizely-plugin/releases)
+2. Go to **Plugins → Add New → Upload Plugin**
+3. Upload the zip and click **Activate**
+
+= First-time Setup =
+
+1. After activation, go to **Settings → Vizely**
+2. Create a free account at [vizely.net](https://vizely.net) or log in
+3. The plugin connects automatically — no API keys to copy
 
 == Frequently Asked Questions ==
 
-= Is WebP supported by all browsers? =
+= Do I need to sign up for an account? =
 
-WebP is supported by all modern browsers including Chrome, Firefox, Safari, and Edge. For older browsers, the plugin automatically serves the original image format.
+Yes, a free account at [vizely.net](https://vizely.net) is required for conversion. The free plan includes 10 conversions per month at no cost.
 
 = Will this affect my existing images? =
 
-No, your original images remain untouched. WebP versions are created alongside the originals, and the plugin intelligently serves the appropriate format.
+No. Your original images are never modified. WebP versions are created alongside them. If you deactivate the plugin your site continues to work with the originals.
 
-= What happens if I deactivate the plugin? =
+= Is WebP supported by all browsers? =
 
-Your original images are always preserved. If you deactivate the plugin, your site will continue to work normally with the original image formats.
+WebP is supported by all modern browsers: Chrome, Firefox, Edge, Opera, and Safari 14+. For older browsers Vizely automatically falls back to the original format.
 
-= Do I need technical knowledge to use this plugin? =
+= What happens when I hit the free plan limit? =
 
-Not at all! WebPresser works automatically after activation. The settings page provides simple options for those who want to customize the behavior.
+New uploads will not be converted until the next monthly reset. Existing converted images continue to be served as WebP. You can upgrade to Premium for unlimited conversions.
 
-= Is there a file size limit? =
+= Is my image data private? =
 
-The free version can handle images up to 10MB. Premium users get higher limits and priority processing.
+Images are sent to the Vizely API over HTTPS for conversion and are deleted immediately after the WebP file is returned. No image data is retained on our servers.
 
 == Screenshots ==
 
-1. Main settings page with account information and conversion options
-2. Usage statistics showing space savings and conversion rates
-3. Bulk conversion interface for existing images (Premium)
-4. WebP serving status and browser compatibility check
+1. Settings page showing account status and conversion options
+2. Usage dashboard with monthly quota and statistics
+3. Bulk conversion interface for existing media (Premium)
 
 == Changelog ==
 
 = 1.0.0 =
 * Initial release
-* Automatic WebP conversion on upload
-* Smart browser-based serving
-* Quality control settings
+* Automatic WebP conversion on upload via Action Scheduler
+* Smart browser-based WebP serving
+* Adjustable compression quality
+* Free (10/month) and Premium (unlimited) tiers
 * Site Health integration
-* Basic statistics and monitoring
-* Freemium model with premium features
 
 == Upgrade Notice ==
 
 = 1.0.0 =
-Initial release of WebPresser - start optimizing your images today!
-
-== Developer Information ==
-
-= Hooks and Filters =
-
-The plugin provides several hooks for developers:
-
-* `webpresser_before_conversion` - Fired before image conversion
-* `webpresser_after_conversion` - Fired after successful conversion
-* `webpresser_conversion_failed` - Fired when conversion fails
-* `webpresser_quality_override` - Filter to override quality settings
-
-= API Integration =
-
-WebPresser uses a secure API for image conversion with JWT token authentication and quota management.
-
-== Support ==
-
-For support, feature requests, or bug reports, please visit our [support forum](https://wordpress.org/support/plugin/webpresser/) or contact us directly.
+Initial release — install and activate to start serving WebP images automatically.
 
 == Privacy Policy ==
 
-WebPresser processes images through our secure API for conversion purposes. No personal data is collected or stored. Images are processed securely and deleted immediately after conversion.
+Vizely sends images to the Vizely API (vizely.net) over HTTPS for conversion. Images are deleted from our servers immediately after conversion. No personal data or metadata is collected. See [vizely.net/privacy](https://vizely.net/privacy) for the full policy.
