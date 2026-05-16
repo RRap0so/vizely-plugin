@@ -1,0 +1,9 @@
+vendor/
+node_modules/
+coverage/
+coverage.xml
+.phpunit.cache/
+.phpunit.result.cache
+cookies.txt
+.wp-env.json
+*.log
